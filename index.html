@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment ZUNNUN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffcce6, #ff99cc, #ff66a3);
+            color: #8a0c4e;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Hello Kitty Decorations */
+        .kitty-decoration {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        
+        .kitty-1 {
+            top: 5%;
+            left: 5%;
+            font-size: 80px;
+            transform: rotate(-15deg);
+        }
+        
+        .kitty-2 {
+            top: 10%;
+            right: 5%;
+            font-size: 60px;
+            transform: rotate(10deg);
+        }
+        
+        .kitty-3 {
+            bottom: 15%;
+            left: 10%;
+            font-size: 70px;
+            transform: rotate(5deg);
+        }
+        
+        .kitty-4 {
+            bottom: 10%;
+            right: 10%;
+            font-size: 90px;
+            transform: rotate(-10deg);
+        }
+        
+        .bow {
+            color: #ff1a75;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(188, 24, 93, 0.25);
+            overflow: hidden;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+            border: 3px solid #ff99cc;
+        }
+        
+        header {
+            background: linear-gradient(to right, #ff4d94, #ff1a75);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            border-bottom: 5px solid #ff99cc;
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 3px solid #ff99cc;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo i {
+            font-size: 50px;
+            color: #ff1a75;
+        }
+        
+        .logo::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 25px;
+            background: #ff99cc;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .payment-container {
+            padding: 35px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .payment-method {
+            background: #ffe6f2;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid #ff99cc;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .payment-method::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 60px;
+            height: 60px;
+            background: #ff4d94;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+        
+        .method-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .method-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ff99cc;
+        }
+        
+        .method-icon i {
+            font-size: 28px;
+            color: #ff1a75;
+        }
+        
+        .method-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #cc0066;
+        }
+        
+        .method-details {
+            padding-left: 10px;
+        }
+        
+        .detail-item {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-label {
+            font-weight: 700;
+            min-width: 80px;
+            color: #cc0066;
+        }
+        
+        .detail-content {
+            font-weight: 500;
+            word-break: break-all;
+        }
+        
+        .note {
+            font-style: italic;
+            color: #ff1a75;
+            font-size: 15px;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: rgba(255, 153, 204, 0.2);
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .qris-container {
+            text-align: center;
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            border: 2px dashed #ff99cc;
+        }
+        
+        .qris-image {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .channel-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to right, #ff4d94, #ff1a75);
+            color: white;
+            padding: 18px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(188, 24, 93, 0.3);
+            transition: all 0.3s;
+            grid-column: 1 / -1;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .channel-button:hover {
+            background: linear-gradient(to right, #ff1a75, #e61667);
+            box-shadow: 0 12px 25px rgba(188, 24, 93, 0.4);
+            transform: translateY(-5px) scale(1.03);
+        }
+        
+        .channel-button i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 16px;
+            color: #8a0c4e;
+            background: #ffe6f2;
+            border-top: 3px solid #ff99cc;
+        }
+        
+        .heart {
+            color: #ff1a75;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .method-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .method-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .channel-button {
+                font-size: 18px;
+                padding: 16px;
+            }
+            
+            .kitty-decoration {
+                display: none;
+            }
+        }
+        
+        /* Animation for elements */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .payment-method {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .payment-method:nth-child(2) {
+            animation-delay: 1s;
+        }
+        
+        .payment-method:nth-child(3) {
+            animation-delay: 2s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hello Kitty Decorations -->
+    <div class="kitty-decoration kitty-1">🎀</div>
+    <div class="kitty-decoration kitty-2">🐱</div>
+    <div class="kitty-decoration kitty-3">🎀</div>
+    <div class="kitty-decoration kitty-4">🐱</div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-cat"></i>
+            </div>
+            <h1>Payment ZUNNUN</h1>
+            <p class="subtitle">Lakukan pembayaran dengan mudah dan aman dengan metode pembayaran berikut</p>
+        </header>
+        
+        <div class="payment-container">
+            <div class="payment-method">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h2 class="method-title">DANA</h2>
+                </div>
+                <div class="method-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Nomor:</span>
+                        <span class="detail-content">085133196916</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">A/N:</span>
+                        <span class="detail-content">ZUNNUN</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-method">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h2 class="method-title">QRIS</h2>
+                </div>
+                <div class="method-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Tipe:</span>
+                        <span class="detail-content">QRIS All Payment</span>
+                    </div>
+                    <div class="qris-container">
+                        <p>Scan QR Code berikut:</p>
+                        <img src="https://files.catbox.moe/pexrh1.jpg" alt="QRIS Payment" class="qris-image">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-method">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fab fa-google-wallet"></i>
+                    </div>
+                    <h2 class="method-title">GOPAY</h2>
+                </div>
+                <div class="method-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Nomor:</span>
+                        <span class="detail-content">085133196916</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">A/N:</span>
+                        <span class="detail-content">ZUNNUN</span>
+                    </div>
+                    <p class="note">*Kadang limit</p>
+                </div>
+            </div>
+            
+            <a href="https://whatsapp.com/channel/0029VaP24cQG8l5MymAVK72v" target="_blank" class="channel-button">
+                <i class="fab fa-whatsapp"></i>Saluran WhatsApp
+            </a>
+        </div>
+        
+        <footer>
+            <p>Terima kasih atas pembayaran Anda! <span class="heart">❤</span></p>
+        </footer>
+    </div>
+    
+    <script>
+        // Menambahkan efek interaktif ketika halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const methods = document.querySelectorAll('.payment-method');
+            
+            methods.forEach((method, index) => {
+                // Tambahkan delay untuk animasi
+                method.style.animationDelay = `${index * 0.3}s`;
+                
+                // Tambahkan efek ketika dihover
+                method.addEventListener('mouseenter', () => {
+                    method.style.background = '#ffcce6';
+                });
+                
+                method.addEventListener('mouseleave', () => {
+                    method.style.background = '#ffe6f2';
+                });
+            });
+            
+            // Efek untuk tombol channel
+            const channelBtn = document.querySelector('.channel-button');
+            
+            channelBtn.addEventListener('mouseenter', () => {
+                channelBtn.innerHTML = '<i class="fab fa-whatsapp"></i>Klik untuk bergabung!';
+            });
+            
+            channelBtn.addEventListener('mouseleave', () => {
+                channelBtn.innerHTML = '<i class="fab fa-whatsapp"></i>Saluran WhatsApp';
+            });
+        });
+    </script>
+</body>
+</html>
